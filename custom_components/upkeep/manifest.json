@@ -1,0 +1,18 @@
+{
+  "domain": "upkeep",
+  "name": "Upkeep",
+  "codeowners": [
+    "@mfazalul"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "panel_custom",
+    "websocket_api"
+  ],
+  "documentation": "https://github.com/mfazalul/upkeep#readme",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/mfazalul/upkeep/issues",
+  "version": "0.3.0"
+}

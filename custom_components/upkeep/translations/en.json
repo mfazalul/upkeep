@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Upkeep",
+        "description": "Choose where to store your home and vehicle maintenance records.",
+        "data": {
+          "mode": "Storage"
+        }
+      },
+      "server": {
+        "title": "Connect Upkeep",
+        "description": "Enter the Upkeep base address reachable from Home Assistant and its connection token.",
+        "data": {
+          "url": "Server address",
+          "token": "Connection token"
+        }
+      },
+      "reminders": {
+        "title": "Daily reminders",
+        "description": "Choose Companion app phones and a time. Leave phones unselected to skip reminders. If no phones are listed, connect your Companion app and change this later under Upkeep's settings.",
+        "data": {
+          "notify_targets": "Phones",
+          "reminder_time": "Time"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an HTTP or HTTPS address with no path.",
+      "invalid_auth": "The connection token is invalid.",
+      "cannot_connect": "Could not connect to the Upkeep server. Check the address and server version."
+    },
+    "abort": {
+      "already_configured": "Upkeep is already configured.",
+      "cannot_connect": "Could not connect to the Upkeep server.",
+      "invalid_yaml": "The YAML configuration needs a server address and token.",
+      "local_cannot_reconfigure": "This installation stores records in Home Assistant.",
+      "reconfigure_successful": "Upkeep connection updated."
+    }
+  },
+  "services": {
+    "get_overdue": {
+      "name": "Get overdue tasks",
+      "description": "Return overdue home and vehicle maintenance as automation response data."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Daily reminders",
+        "description": "Choose Companion app phones and a time. Leave phones unselected to skip reminders. If no phones are listed, connect your Companion app and change this later under Upkeep's settings.",
+        "data": {
+          "notify_targets": "Phones",
+          "reminder_time": "Time"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf1f4">
+  <title>Upkeep</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#schedule"><img src="./favicon.svg" width="30" height="30" alt="">Upkeep</a>
+      <nav aria-label="Main navigation">
+        <a href="#schedule" data-page="schedule">Schedule</a>
+        <a href="#equipment" data-page="equipment">Equipment</a>
+        <a href="#vehicles" data-page="vehicles">Vehicles</a>
+        <a href="#history" data-page="history">Service history</a>
+        <a href="#ideas" data-page="ideas" class="nav-secondary">Task ideas</a>
+      </nav>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section id="content" aria-live="off"><p>Loading maintenance records…</p></section>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="editor">
+      <header class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button type="button" class="icon-button" id="close-dialog" aria-label="Close">×</button>
+      </header>
+      <div id="fields"></div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <footer class="dialog-foot">
+        <button type="button" class="button" id="cancel-dialog">Cancel</button>
+        <button type="submit" class="button primary" id="save-dialog">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <template id="asset-form">
+    <label>Name<input name="name" maxlength="100" required></label>
+    <div class="field-row">
+      <label id="brand-label"><span>Brand</span><input name="brand" maxlength="100"></label>
+      <label id="model-label"><span>Model number</span><input name="model" maxlength="100"></label>
+    </div>
+    <div class="field-row" data-home>
+      <label>Location<input name="location" maxlength="100"></label>
+      <label>Serial number<input name="serial" maxlength="100"></label>
+    </div>
+    <div data-vehicle hidden>
+      <div class="field-row">
+        <label>Model year<input name="year" type="number" min="1886" max="2200"></label>
+        <label>Current odometer (km)<input name="odometer" type="number" min="0" max="10000000" step="1"></label>
+      </div>
+      <label>VIN<input name="serial" maxlength="100" autocomplete="off"></label>
+    </div>
+    <label>Notes<textarea name="notes" rows="3" maxlength="3000"></textarea></label>
+  </template>
+
+  <template id="task-form">
+    <label>Task name<input name="title" maxlength="140" required></label>
+    <div class="field-row">
+      <label>Equipment or vehicle<select name="asset_id"></select></label>
+      <label>Schedule<select name="mode"><option value="interval">After completion</option><option value="annual">Annual date</option><option value="once">One time</option></select></label>
+    </div>
+    <div class="field-row" data-interval>
+      <label>Repeat every<input name="interval_value" type="number" min="1" max="3650" step="1"></label>
+      <label>Interval unit<select name="interval_unit"><option value="months">Months</option><option value="days">Days</option></select></label>
+    </div>
+    <label data-first><span>First due date</span><input name="first_due" type="date" min="1900-01-01" max="2200-12-31"></label>
+    <div class="field-row" data-annual hidden>
+      <label>Month<select name="annual_month"></select></label>
+      <label>Day<input name="annual_day" type="number" min="1" max="31" step="1"></label>
+    </div>
+    <div data-distance hidden>
+      <div class="field-row">
+        <label data-repeat-km>Repeat every (km)<input name="distance" type="number" min="1" max="1000000" step="1"></label>
+        <label>First due odometer (km)<input name="first_due_km" type="number" min="0" max="10000000" step="1"></label>
+      </div>
+      <p class="field-hint">With a date and odometer target, the task is due when either is reached.</p>
+    </div>
+    <label>Notes<textarea name="notes" rows="3" maxlength="3000"></textarea></label>
+  </template>
+
+  <template id="completion-form">
+    <p id="completion-title" class="form-task-title"></p>
+    <label>Date completed<input name="completed_on" type="date" min="1900-01-01" required></label>
+    <label data-completion-km hidden>Odometer at service (km)<input name="odometer" type="number" min="0" max="10000000" step="1"></label>
+    <label>Service notes<textarea name="notes" rows="3" maxlength="3000"></textarea></label>
+  </template>
+</body>
+</html>

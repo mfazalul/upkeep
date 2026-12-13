@@ -1,0 +1,37 @@
+rest_command:
+  upkeep_get_overdue:
+    url: !secret upkeep_reminder_url
+    method: GET
+    timeout: 10
+    headers:
+      authorization: !secret upkeep_reminder_authorization
+
+automation:
+  - id: upkeep_daily_overdue
+    alias: Upkeep overdue maintenance
+    mode: single
+    triggers:
+      - trigger: time
+        at: "09:00:00"
+    actions:
+      - action: rest_command.upkeep_get_overdue
+        response_variable: upkeep_response
+      - condition: template
+        value_template: >
+          {{ upkeep_response.status == 200 and upkeep_response.content is mapping
+             and upkeep_response.content.get('overdue', []) | length > 0 }}
+      - action: notify.mobile_app_replace_me
+        data:
+          title: "Overdue maintenance"
+          message: |-
+            {% set newline = joiner('\n') -%}
+            {% for task in upkeep_response.content.overdue -%}
+              {% set details = [] -%}
+              {% if task.days_overdue -%}
+                {% set details = details + [task.days_overdue ~ (' day' if task.days_overdue == 1 else ' days')] -%}
+              {% endif -%}
+              {% if task.km_overdue -%}
+                {% set details = details + [task.km_overdue ~ ' km'] -%}
+              {% endif -%}
+              {{ newline() }}{{ task.title }}{{ ' (' ~ task.asset ~ ')' if task.asset }} · {{ details | join(', ') }} overdue
+            {%- endfor %}
