@@ -61,6 +61,8 @@ Companion app. It requires Home Assistant 2026.11 or later.
 
 ### Install
 
+[Open Upkeep in your Home Assistant Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mfazalul&repository=upkeep&category=integration)
+
 On Home Assistant 2026.11 or later, open **Settings → Marketplace → Add from link**
 and enter `https://github.com/mfazalul/upkeep` as an integration. Alternatively,
 copy `custom_components/upkeep/` from the release ZIP into your Home Assistant
