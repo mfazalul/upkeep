@@ -14,6 +14,7 @@ from homeassistant.const import Platform
 from homeassistant.core import SupportsResponse
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.util import dt as dt_util
 
 from . import DOMAIN
 from .backend import BackendError, ConnectedBackend, LocalBackend
@@ -114,7 +115,7 @@ async def setup_entry(hass, entry):
     if entry.data["mode"] == "server":
         backend = ConnectedBackend(async_get_clientsession(hass), entry.data["url"], entry.data["token"])
     else:
-        backend = await hass.async_add_executor_job(LocalBackend, hass)
+        backend = await hass.async_add_executor_job(LocalBackend, hass, dt_util.now)
     coordinator = UpkeepCoordinator(hass, entry, backend, _LOGGER)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
@@ -128,7 +129,7 @@ async def setup_entry(hass, entry):
         webcomponent_name="upkeep-sidebar-panel",
         sidebar_title="Upkeep",
         sidebar_icon="mdi:clipboard-check-outline",
-        module_url=PANEL_URL + "/panel.js?v=0.3.0",
+        module_url=PANEL_URL + "/panel.js?v=0.3.1",
         require_admin=True,
     )
     return True

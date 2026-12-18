@@ -1,8 +1,6 @@
 """Talk to a local database or an authenticated standalone Upkeep server."""
 
 import sqlite3
-from datetime import datetime
-from zoneinfo import ZoneInfo
 
 from aiohttp import ClientError, ClientTimeout
 from yarl import URL
@@ -29,12 +27,13 @@ def server_url(value):
 
 
 class LocalBackend:
-    def __init__(self, hass):
+    def __init__(self, hass, now):
         self.hass = hass
+        self._now = now
         self.store = Store(hass.config.path("upkeep", "upkeep.sqlite3"))
 
     async def request(self, method, path, data=None):
-        now = datetime.now(ZoneInfo(self.hass.config.time_zone)).date()
+        now = self._now().date()
         try:
             return await self.hass.async_add_executor_job(dispatch, self.store, now, method, path, data)
         except Invalid as exc:
